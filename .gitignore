@@ -1,0 +1,44 @@
+# Ignorar base de datos real (Seguridad)
+*.db
+*.sqlite
+*.sqlite3
+backend/ldpd_byteboss.db
+
+# Ignorar archivos compilados de Python (Basura)
+__pycache__/
+*.py[cod]
+venv/
+.env
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+installers/
+
+# Ignorar dependencias pesadas de Node (Frontend)
+node_modules/
+dist/
+build/
+.DS_Store
+frontend/node_modules/
+backend/venv/
+backend/env/
+pycache/
+
+
+
+# Archivos de Sistema y Logs ---
+
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Entorno y Claves (Seguridad) ---
+
+.env
+.env.local
+backend/generated_docs/
