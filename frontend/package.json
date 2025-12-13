@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "main.js",
   "homepage": "./",
-  "description": "Sistema de Gestión LDPD para Clínicas",
+  "description": "Sistema de Gestión LDPD",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
