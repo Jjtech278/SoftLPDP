@@ -19,20 +19,21 @@ function createWindow() {
     icon: path.join(__dirname, 'public/favicon.ico')
   });
 
-  // En producción carga el archivo compilado, en dev carga localhost
-  const startUrl = app.isPackaged 
-    ? `file://${path.join(__dirname, '../build/index.html')}` 
-    : 'http://localhost:3000';
-
-  mainWindow.loadURL(startUrl);
+  // CORRECCIÓN CRÍTICA PARA WINDOWS:
+  // Usamos loadFile en producción para evitar errores de rutas con 'file://'
+  if (app.isPackaged) {
+    // Busca index.html dentro de la carpeta build
+    mainWindow.loadFile(path.join(__dirname, 'build', 'index.html'));
+  } else {
+    // En desarrollo usa localhost
+    mainWindow.loadURL('http://localhost:3000');
+  }
 }
 
-// --- MANEJO DE ARCHIVOS ---
 ipcMain.handle('open-file', async (event, filePath) => {
   await shell.showItemInFolder(filePath);
 });
 
-// --- LANZAR BACKEND (LÓGICA HÍBRIDA) ---
 function startPythonBackend() {
   let backendExecutable;
   let args = [];
@@ -40,10 +41,10 @@ function startPythonBackend() {
 
   if (app.isPackaged) {
     // MODO PRODUCCIÓN (Cliente)
-    // El api.exe estará en la carpeta resources del instalador
+    // El api.exe se guarda junto a los recursos del programa
+    // process.resourcesPath en Windows suele ser 'C:\Program Files\App\resources'
     backendExecutable = path.join(process.resourcesPath, 'api.exe');
     options = { cwd: path.join(process.resourcesPath) };
-    console.log("Iniciando backend desde:", backendExecutable);
   } else {
     // MODO DESARROLLO (Tú)
     const backendPath = path.join(__dirname, '../backend');
@@ -52,6 +53,8 @@ function startPythonBackend() {
     options = { cwd: backendPath, env: process.env };
   }
 
+  // Lanzar el proceso
+  console.log("Iniciando Backend desde:", backendExecutable);
   apiProcess = spawn(backendExecutable, args, options);
 
   apiProcess.stdout.on('data', (data) => console.log(`Backend: ${data}`));

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "main.js",
   "homepage": "./",
-  "description": "Sistema de Gestión LDPD",
+  "description": "Sistema de Gestión LDPD para Clínicas",
+  "author": "ByteBossEC",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -12,7 +13,6 @@
     "dist": "electron-builder"
   },
   "dependencies": {
-    "axios": "^1.6.0",
     "lucide-react": "^0.292.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -22,25 +22,35 @@
     "concurrently": "^8.2.2",
     "electron": "^28.0.0",
     "electron-builder": "^24.9.1",
-    "tailwindcss": "^3.4.18",
+    "tailwindcss": "^3.3.0",
     "wait-on": "^7.2.0"
   },
   "build": {
+    "extends": null,
     "appId": "com.bytebossec.ldpd",
+    "productName": "LDPD Desktop - ByteBossEC",
     "win": {
       "target": "nsis",
       "icon": "public/icon.ico"
     },
     "files": [
       "build/**/*",
-      "main.js"
+      "main.js",
+      "preload.js"
     ],
     "extraResources": [
       {
-        "from": "../backend/dist/api",
-        "to": "api"
+        "from": "../backend/dist/api.exe",
+        "to": "api.exe"
+      },
+      {
+        "from": "../backend/generated_docs",
+        "to": "generated_docs"
       }
-    ]
+    ],
+    "directories": {
+      "output": "dist"
+    }
   },
   "browserslist": {
     "production": [
